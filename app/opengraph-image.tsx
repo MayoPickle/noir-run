@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>noir.run</span>
-          <span>Integrated product studio</span>
+          <span>AI launch partner</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
@@ -49,9 +49,9 @@ export default function OpenGraphImage() {
               letterSpacing: "-0.06em",
             }}
           >
-            One sharp idea.
+            Ideas,
             <br />
-            One finished product.
+            shipped.
           </div>
           <div
             style={{
@@ -61,8 +61,8 @@ export default function OpenGraphImage() {
               color: "rgba(244, 239, 230, 0.76)",
             }}
           >
-            Scope, design, engineering, AI, deployment, and delivery handled in
-            one build loop from start to finish.
+            Working AI systems, internal tools, and launch-ready builds for teams
+            that need speed without theater.
           </div>
         </div>
         <div
@@ -73,10 +73,9 @@ export default function OpenGraphImage() {
             color: "#9DB2C2",
           }}
         >
-          <span>Define</span>
-          <span>Shape</span>
+          <span>Frame</span>
           <span>Build</span>
-          <span>Deliver</span>
+          <span>Run</span>
         </div>
       </div>
     ),

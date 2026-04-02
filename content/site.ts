@@ -5,7 +5,6 @@ export type NavItem = {
 
 export type Capability = {
   index: string;
-  kicker: string;
   title: string;
   summary: string;
   details: string;
@@ -23,6 +22,15 @@ export type ProcessStep = {
 export type FaqItem = {
   question: string;
   answer: string;
+};
+
+export type CaseStudy = {
+  category: string;
+  details: string;
+  href?: string;
+  name: string;
+  summary: string;
+  tags: string[];
 };
 
 export type ContactFormState = {
@@ -45,188 +53,190 @@ type ProofPoint = {
 export const contactEmail = "hello@noir.run";
 
 export const navItems: NavItem[] = [
-  { label: "Scope", href: "#capabilities" },
-  { label: "Model", href: "#why" },
-  { label: "Flow", href: "#process" },
-  { label: "Delivery", href: "#proof" },
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Why us", href: "#why" },
+  { label: "Process", href: "#process" },
+  { label: "Proof", href: "#proof" },
+  { label: "Cases", href: "#cases" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const heroContent = {
-  eyebrow: "Integrated full-stack product studio",
-  title: "From one sharp idea to one finished product.",
+  eyebrow: "AI launch partner",
+  title: "Ideas, shipped.",
   summary:
-    "noir.run scopes, designs, engineers, integrates, and deploys digital products for teams that want one accountable partner instead of a chain of vendors.",
+    "noir.run turns rough business intent into working AI systems, internal tools, and launch-ready builds in short, focused cycles.",
   primaryCta: {
-    label: "Send the idea",
+    label: "Start a conversation",
     href: "#contact",
   },
   secondaryCta: {
-    label: "See how we work",
+    label: "See the process",
     href: "#process",
   },
   notes: [
-    "Product direction, brand, UX, frontend, backend, AI, and deployment.",
-    "Built by one compact team, not passed across departments.",
-    "Delivered as usable software, not presentation artifacts.",
-  ],
-  panelTitle: "What we actually carry",
-  panelItems: [
-    "product framing",
-    "brand and interface",
-    "frontend and backend",
-    "AI and integrations",
-    "deployment and handoff",
+    "Senior execution over oversized teams.",
+    "Working software over long alignment loops.",
+    "Launch-minded scope from day one.",
   ],
 };
 
 export const capabilityIntro =
-  "Most teams do not need more agencies. They need one build partner who can turn a rough brief into a coherent product system and carry it all the way through release.";
+  "We work where speed matters, the business problem is real, and the useful version can be shipped fast enough to learn from live use.";
 
 export const capabilities: Capability[] = [
   {
     index: "01",
-    kicker: "Scope",
-    title: "Product definition before production chaos.",
+    title: "AI workflow systems",
     summary:
-      "We turn raw intent into a product shape, a release path, and a clear first version worth building.",
+      "Agentic flows, copilots, and operational automations shaped around one specific bottleneck.",
     details:
-      "That means audience, workflow, edge constraints, and technical direction get decided early enough to save weeks later.",
+      "We focus on systems that reduce repetitive work, tighten decision loops, and give teams something they can run immediately.",
   },
   {
     index: "02",
-    kicker: "Design",
-    title: "Interface, brand, and product behavior built together.",
+    title: "Internal tools",
     summary:
-      "The product should feel coherent because the UX, visual system, and interaction model were designed inside the same loop as the build.",
+      "Custom interfaces, dashboards, and internal products built around how your team already moves.",
     details:
-      "We do not split brand posture from product experience. Both need to support the same outcome.",
+      "The goal is not more software. The goal is less friction between the work that should happen and the tools your team has to touch.",
   },
   {
     index: "03",
-    kicker: "Engineering",
-    title: "Frontend and backend handled as one system.",
+    title: "Rapid launch builds",
     summary:
-      "Client surfaces, server logic, data flow, auth, dashboards, and operational paths are built together instead of thrown over a wall.",
+      "Thin-slice websites, MVPs, and product surfaces designed to validate value in the open.",
     details:
-      "That keeps delivery tighter, cuts rework, and makes the finished product feel deliberate all the way through.",
-  },
-  {
-    index: "04",
-    kicker: "AI + Ops",
-    title: "AI, integrations, and deployment where they belong.",
-    summary:
-      "When the product needs automation, agents, third-party tooling, or internal workflow logic, we design it into the stack rather than bolt it on after the fact.",
-    details:
-      "The output is not a flashy layer. It is a product that can run in the real world and be handed to your team cleanly.",
+      "When the market signal matters more than polish theater, we scope for sharpness, speed, and something real to react to.",
   },
 ];
 
-export const whyHeadline = "Most product timelines slip in the gaps between teams.";
+export const whyHeadline = "Fast execution is a design decision, not a personality trait.";
 
 export const principles: Principle[] = [
   {
-    title: "One room, fewer translations",
+    title: "Small room, strong signal",
     body:
-      "Strategy, design, engineering, and AI decisions stay close to the work, so the build does not stall in handoff loops.",
+      "You work with a focused team that keeps decisions close to the work instead of routing progress through layers of translation.",
   },
   {
-    title: "The deliverable is the product",
+    title: "Less deck, more artifact",
     body:
-      "We are not optimizing for mockups, decks, or partially solved scopes. The thing we are aiming at is finished software.",
+      "We replace long cycles of alignment with prototypes, interfaces, and AI flows you can evaluate in motion.",
   },
   {
-    title: "Senior execution density",
+    title: "Launch is the midpoint",
     body:
-      "A smaller, sharper team means decisions happen faster and the product quality does not get diluted across layers of coordination.",
+      "The first release is meant to run. Then we tighten, extend, and learn from real usage rather than abstract debate.",
   },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
-    id: "define",
-    label: "Define",
-    title: "Scope the real product.",
-    timing: "2-4 days",
+    id: "frame",
+    label: "Frame",
+    title: "Find the sharpest useful version.",
+    timing: "2-5 days",
     body:
-      "We pressure-test the idea, define the job to be done, map the first release, and choose the stack that fits the actual use case.",
+      "We identify the real bottleneck, the audience that matters first, and the thinnest release that can create signal instead of just optics.",
     outcome:
-      "A build brief with clear priorities, constraints, delivery shape, and a product worth moving on immediately.",
-  },
-  {
-    id: "shape",
-    label: "Shape",
-    title: "Design the surface and the system.",
-    timing: "3-7 days",
-    body:
-      "Brand direction, product flow, screen structure, and system behavior are shaped together so execution does not fork into disconnected tracks.",
-    outcome:
-      "A coherent product direction that makes the build faster instead of creating a separate approval maze.",
+      "A narrow scope, a concrete user flow, and a build path the team can commit to without guesswork.",
   },
   {
     id: "build",
     label: "Build",
-    title: "Engineer the full stack in one pass.",
-    timing: "1-4 weeks",
+    title: "Turn intent into a working surface.",
+    timing: "1-3 weeks",
     body:
-      "Frontend, backend, data, integrations, and AI workflow logic move as one delivery stream with the core product always in view.",
+      "Design, implementation, and content move together. The goal is a usable system or site, not a pile of disconnected approvals.",
     outcome:
-      "A working product with the real logic, operational paths, and user experience connected end to end.",
+      "A live product surface with the core interaction, brand posture, and edge cases handled well enough to release.",
   },
   {
-    id: "deliver",
-    label: "Deliver",
-    title: "Ship it cleanly.",
-    timing: "live + handoff",
+    id: "run",
+    label: "Run",
+    title: "Ship, observe, tighten.",
+    timing: "post-launch",
     body:
-      "We handle release, polish the last operational details, and leave you with something your team can actually run, share, or extend.",
+      "Once something is real, the next questions become obvious. We refine with evidence, extend what is working, and cut what is not.",
     outcome:
-      "A deployed product, not a partial handoff that still requires another team to make it real.",
+      "A launch that becomes the base layer for iteration instead of a handoff point where momentum disappears.",
   },
 ];
 
 export const proofPoints: ProofPoint[] = [
   {
-    title: "A working product surface",
+    title: "Weeks, not quarters",
     body:
-      "The core experience exists, moves well, and reflects the brand and behavior the product actually needs.",
+      "We bias toward a sharp first release that proves the workflow, then expand from evidence instead of overbuilding upfront.",
   },
   {
-    title: "The stack behind it",
+    title: "Senior density",
     body:
-      "Server logic, data handling, integrations, auth paths, and operational tooling are part of the delivery, not future promises.",
+      "We keep teams lean so communication stays direct and execution quality does not get diluted across handoffs.",
   },
   {
-    title: "AI where it is useful",
+    title: "Built for live use",
     body:
-      "If AI belongs in the product, it ships with the right workflow, controls, and interfaces for real use.",
+      "Even early releases are scoped to operate in the real world, not just look persuasive in a review meeting.",
   },
   {
-    title: "Deployment and handoff",
+    title: "Clear fit, clear no",
     body:
-      "The product is live or delivery-ready, with enough structure that your team can operate it instead of restarting the work.",
+      "We are strongest when the problem is important, the timeline matters, and the useful version can be defined sharply.",
+  },
+];
+
+export const caseStudies: CaseStudy[] = [
+  {
+    category: "Document Intelligence",
+    name: "Docura",
+    href: "https://docura.noir.run",
+    summary:
+      "A mobile-first document vault that uses AI Smart Scan to recognize files, extract structured fields, and organize important records automatically.",
+    details:
+      "Docura handles photos, PDFs, text, and Word files, then stores documents and attachments in a secure system built for real personal document management.",
+    tags: ["AI smart scan", "OCR + extraction", "Secure storage"],
+  },
+  {
+    category: "AI Coaching Product",
+    name: "TrainTrack",
+    summary:
+      "An AI football coach that chats with players, builds customized training plans, and turns them into trackable day-by-day tasks.",
+    details:
+      "TrainTrack combines conversational coaching, plan generation, and progress tracking in one cross-platform product built for repeat training use.",
+    tags: ["AI coach chat", "Training plans", "Progress tracking"],
+  },
+  {
+    category: "File Handoff Tool",
+    name: "PickPod",
+    summary:
+      "A lightweight file locker that lets people upload and retrieve files with a 6-digit code, without creating an account.",
+    details:
+      "PickPod is built for fast handoff: upload, share the code, retrieve the file, and let automatic expiration and cleanup handle the rest.",
+    tags: ["6-digit pickup", "TTL cleanup", "Fast file drop"],
   },
 ];
 
 export const faqItems: FaqItem[] = [
   {
-    question: "What do you need from us to start?",
+    question: "What kind of work is a fit?",
     answer:
-      "A rough idea, a business problem, or a target launch is enough. We can help turn that into scope, stack, and product direction.",
+      "Projects that need a real first release fast: AI workflow tools, internal products, sharp launch sites, and thin-slice MVPs with a clear business goal.",
   },
   {
-    question: "Do you cover backend and AI too?",
+    question: "How quickly do you typically move?",
     answer:
-      "Yes. noir.run is meant to be end to end: product framing, UX, frontend, backend, integrations, AI workflows, and deployment.",
+      "Direction-setting happens in days. Most v1 scopes land in short cycles measured in weeks, with the first useful version defined before we add surface area.",
   },
   {
-    question: "What kind of things do you build?",
+    question: "Do you replace an internal product team?",
     answer:
-      "Launch sites, internal tools, AI workflow products, customer-facing apps, thin-slice MVPs, and focused operational systems that need to become real fast.",
+      "Usually no. We can operate as a focused shipping partner, an acceleration layer for an existing team, or the initial build team before something gets staffed out.",
   },
   {
-    question: "Can you work with an internal team?",
+    question: "What happens after launch?",
     answer:
-      "Yes. We can own the initial product loop, accelerate an existing team, or hand off a clean first version for your team to extend.",
+      "We keep momentum where it matters: cleanup, extension, instrumentation, and a tighter next scope based on real use instead of speculative planning.",
   },
 ];

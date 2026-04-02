@@ -1,0 +1,9 @@
+services:
+  noir-run:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: noir-run:local
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

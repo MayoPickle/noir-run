@@ -34,7 +34,7 @@ function validateForm(values: ContactFormState): FormErrors {
   }
 
   if (!values.projectBrief.trim()) {
-    errors.projectBrief = "Add a short idea or project brief.";
+    errors.projectBrief = "Add a short project brief.";
   } else if (values.projectBrief.trim().length < 24) {
     errors.projectBrief = "A bit more detail helps. Aim for one or two clear sentences.";
   }
@@ -52,7 +52,7 @@ function buildMailtoUrl(values: ContactFormState) {
     `Email: ${values.email.trim()}`,
     `Company: ${values.company.trim()}`,
     "",
-    "Idea / project brief:",
+    "Project brief:",
     values.projectBrief.trim(),
   ];
 
@@ -143,10 +143,10 @@ export function ContactForm() {
 
       <FormField
         error={errors.projectBrief}
-        label="The idea"
+        label="Project brief"
         name="projectBrief"
         onChange={(value) => updateField("projectBrief", value)}
-        placeholder="What is the idea, who is it for, and what should exist when we're done?"
+        placeholder="What are you trying to ship, and why does speed matter?"
         rows={6}
         textarea
         value={values.projectBrief}
@@ -158,7 +158,7 @@ export function ContactForm() {
             className="solid-button inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-medium tracking-[0.04em]"
             type="submit"
           >
-            Send the idea
+            Draft the email
           </button>
           <p className="text-sm text-[var(--color-mist)]">
             Or write directly to{" "}
@@ -172,14 +172,14 @@ export function ContactForm() {
         </div>
 
         <p className="text-sm text-[var(--color-mist)]">
-          The form opens your email client with a prepared project brief. If
-          nothing opens, send your idea directly to {contactEmail}.
+          The form opens your email client with a prepared draft. If nothing
+          opens, send your brief directly to {contactEmail}.
         </p>
 
         {submitted ? (
           <p className="rounded-2xl border border-[var(--color-border)] bg-white/4 px-4 py-3 text-sm text-[var(--color-bone)]">
             Your message draft should be opening now. If not, email us directly
-            and we will take the product from there.
+            and we will take it from there.
           </p>
         ) : null}
       </div>

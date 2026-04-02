@@ -9,11 +9,11 @@ export const metadata: Metadata = {
     template: "%s | noir.run",
   },
   description:
-    "noir.run is an integrated full-stack product studio. Bring the idea and we carry it through scope, design, engineering, AI, deployment, and delivery.",
+    "noir.run turns rough business intent into working AI systems, internal tools, and launch-ready builds in focused shipping cycles.",
   openGraph: {
     title: "noir.run",
     description:
-      "Integrated full-stack product delivery from rough idea to finished software.",
+      "AI systems, internal tools, and rapid launch builds for teams that need working software fast.",
     url: "https://noir.run",
     siteName: "noir.run",
     locale: "en_US",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "noir.run",
     description:
-      "Integrated full-stack product delivery from rough idea to finished software.",
+      "AI systems, internal tools, and rapid launch builds for teams that need working software fast.",
   },
 };
 
