@@ -1,0 +1,214 @@
+@import "@fontsource/space-grotesk/index.css";
+@import "tailwindcss";
+
+:root {
+  --color-ink: #050505;
+  --color-bone: #f4efe6;
+  --color-mist: rgba(244, 239, 230, 0.72);
+  --color-graphite: #111418;
+  --color-panel: rgba(17, 20, 24, 0.72);
+  --color-border: rgba(244, 239, 230, 0.14);
+  --color-accent: #9db2c2;
+  --color-accent-strong: #d5e3ed;
+  --color-accent-soft: rgba(157, 178, 194, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(157, 178, 194, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 8%, rgba(157, 178, 194, 0.09), transparent 22%),
+    linear-gradient(180deg, #060606 0%, #050505 42%, #07090b 100%);
+  color: var(--color-bone);
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(244, 239, 230, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 239, 230, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2));
+  opacity: 0.32;
+}
+
+::selection {
+  background: rgba(213, 227, 237, 0.24);
+  color: var(--color-bone);
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.page-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-shell {
+  position: relative;
+  overflow: clip;
+}
+
+.section-shell::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-mist);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent));
+}
+
+.surface-label {
+  color: var(--color-mist);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.balanced {
+  text-wrap: balance;
+}
+
+.muted {
+  color: var(--color-mist);
+}
+
+.section-copy {
+  color: var(--color-mist);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.outline-button {
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.outline-button:hover {
+  border-color: rgba(213, 227, 237, 0.42);
+  background: rgba(157, 178, 194, 0.08);
+}
+
+.solid-button {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+
+.solid-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(244, 239, 230, 0.12);
+}
+
+.field-shell {
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.field-shell:focus-within {
+  border-color: rgba(213, 227, 237, 0.48);
+  background: rgba(157, 178, 194, 0.08);
+  box-shadow: 0 0 0 1px rgba(213, 227, 237, 0.16);
+}
+
+.field-shell[data-invalid="true"] {
+  border-color: rgba(255, 152, 152, 0.62);
+}
+
+.field-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--color-bone);
+  outline: none;
+}
+
+.field-input::placeholder {
+  color: rgba(244, 239, 230, 0.36);
+}
+
+.thin-rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-border), transparent);
+}
+
+.hero-halo {
+  position: absolute;
+  inset: auto auto -22% -12%;
+  width: 48rem;
+  height: 48rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(157, 178, 194, 0.14), transparent 58%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    transition: none;
+  }
+}
